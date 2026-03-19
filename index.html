@@ -308,7 +308,7 @@ body{background:var(--cream);color:var(--text);font-family:'Lato',sans-serif;fon
           </div>
           <div class="form-group"><label>Message (optional)</label><textarea id="f-message" placeholder="Tell us about your interest in Reserva..."></textarea></div>
           <button type="submit" class="btn-req">Request Access</button>
-          <button type="button" onclick="checkAdmin()" style="margin-top:0.75rem;width:100%;padding:0.75rem;background:transparent;border:1px solid rgba(47,65,87,0.3);color:rgba(47,65,87,0.6);font-family:Lato,sans-serif;font-size:0.8rem;cursor:pointer;letter-spacing:0.1em;">Admin</button>
+          <button type="button" onclick="showAdminModal()" style="margin-top:0.75rem;width:100%;padding:0.75rem;background:transparent;border:1px solid rgba(47,65,87,0.3);color:rgba(47,65,87,0.6);font-family:Lato,sans-serif;font-size:0.8rem;cursor:pointer;letter-spacing:0.1em;">Admin</button>
         </form>
         <p class="req-notice">By submitting you acknowledge this material is strictly confidential.<br>
         Already approved? <a onclick="showApprovedModal()">Click here to access</a></p>
@@ -680,7 +680,7 @@ body{background:var(--cream);color:var(--text);font-family:'Lato',sans-serif;fon
 
 <script>
 const STORAGE_KEY='reserva_leads_v2';
-const ADMIN_PASS='admin';
+const ADMIN_PASS='Reserva2025';
 const PERIODS=['1H24','2H24','1H25','2H25','1H26','2H26','1H27','2H27','1H28','2H28','1H29','2H29','1H30','2H30'];
 const NAVY='#2f4157';const BLUE='#7096d1';const RED='#c0392b';
 
@@ -721,10 +721,18 @@ function checkApprovedEmail(){
   else{document.getElementById('modal-error').style.display='block';}
 }
 function checkAdmin(){
-  closeModal('modal-admin');
-  if(document.getElementById('admin-pass')) document.getElementById('admin-pass').value='';
-  renderAdmin();
-  showScreen('screen-admin');
+  const passEl=document.getElementById('admin-pass');
+  const errEl=document.getElementById('admin-error');
+  if(!passEl) return;
+  if(passEl.value===ADMIN_PASS){
+    closeModal('modal-admin');
+    passEl.value='';
+    if(errEl) errEl.style.display='none';
+    renderAdmin();
+    showScreen('screen-admin');
+  } else {
+    if(errEl) errEl.style.display='block';
+  }
 }
 function renderAdmin(){
   const leads=getLeads();
